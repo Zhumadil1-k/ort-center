@@ -1,0 +1,55 @@
+CREATE FUNCTION
+psql:C:/Users/niazb/IdeaProjects/student-api/Database_Project/sql/09_triggers.sql:36: NOTICE:  trigger "t_audit_payments" for relation "payments" does not exist, skipping
+DROP TRIGGER
+CREATE TRIGGER
+psql:C:/Users/niazb/IdeaProjects/student-api/Database_Project/sql/09_triggers.sql:41: NOTICE:  trigger "t_audit_enrollments" for relation "enrollments" does not exist, skipping
+DROP TRIGGER
+CREATE TRIGGER
+psql:C:/Users/niazb/IdeaProjects/student-api/Database_Project/sql/09_triggers.sql:46: NOTICE:  trigger "t_audit_students" for relation "students" does not exist, skipping
+DROP TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+psql:C:/Users/niazb/IdeaProjects/student-api/Database_Project/sql/09_triggers.sql:89: NOTICE:  trigger "t_enrollment_bi" for relation "enrollments" does not exist, skipping
+DROP TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+psql:C:/Users/niazb/IdeaProjects/student-api/Database_Project/sql/09_triggers.sql:108: NOTICE:  trigger "t_result_score" for relation "test_results" does not exist, skipping
+DROP TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+psql:C:/Users/niazb/IdeaProjects/student-api/Database_Project/sql/09_triggers.sql:132: NOTICE:  trigger "t_enrollment_bu" for relation "enrollments" does not exist, skipping
+DROP TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+psql:C:/Users/niazb/IdeaProjects/student-api/Database_Project/sql/09_triggers.sql:150: NOTICE:  trigger "t_group_cancelled" for relation "study_groups" does not exist, skipping
+DROP TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+psql:C:/Users/niazb/IdeaProjects/student-api/Database_Project/sql/09_triggers.sql:185: NOTICE:  trigger "t_payment_bd" for relation "payments" does not exist, skipping
+DROP TRIGGER
+CREATE TRIGGER
+psql:C:/Users/niazb/IdeaProjects/student-api/Database_Project/sql/09_triggers.sql:190: NOTICE:  trigger "t_payment_bu" for relation "payments" does not exist, skipping
+DROP TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+psql:C:/Users/niazb/IdeaProjects/student-api/Database_Project/sql/09_triggers.sql:206: NOTICE:  trigger "t_student_bd" for relation "students" does not exist, skipping
+DROP TRIGGER
+CREATE TRIGGER
+ enrollment_id | final_price 
+---------------+-------------
+           967 |    34000.00
+(1 row)
+
+INSERT 0 1
+ enrollment_id | discount_pct | final_price |         updated_at         
+---------------+--------------+-------------+----------------------------
+           967 |           20 |    32000.00 | 2026-12-09 11:24:55.345604
+(1 row)
+
+UPDATE 1
+ audit_id | table_name  | operation | record_id | changed_by |         changed_at         
+----------+-------------+-----------+-----------+------------+----------------------------
+        2 | enrollments | UPDATE    | 967       | postgres   | 2026-12-09 11:24:55.345604
+        1 | enrollments | INSERT    | 967       | postgres   | 2026-12-09 11:24:55.313714
+(2 rows)
+

@@ -1,0 +1,95 @@
+SET
+DO
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT ROLE
+DO
+GRANT
+GRANT
+GRANT
+REVOKE
+GRANT
+GRANT
+GRANT
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+REVOKE
+GRANT
+GRANT
+SET
+ viewer_can_read_courses 
+-------------------------
+                      26
+(1 row)
+
+ student_id | short_name |    city     | grade |   phone_masked   | ort_score 
+------------+------------+-------------+-------+------------------+-----------
+          1 | Гулзат И.  | Джалал-Абад |    11 | +996 700 *** *** |       242
+          2 | Канат О.   | Ош          |    12 | +996 555 *** *** |       204
+          3 | Айбек К.   | Ош          |    11 | +996 701 *** *** |       209
+(3 rows)
+
+psql:C:/Users/niazb/IdeaProjects/student-api/Database_Project/sql/12_security.sql:97: ERROR:  permission denied for table students
+psql:C:/Users/niazb/IdeaProjects/student-api/Database_Project/sql/12_security.sql:98: ERROR:  permission denied for table cities
+RESET
+SET
+ operator_reads_students 
+-------------------------
+                     701
+(1 row)
+
+UPDATE 1
+psql:C:/Users/niazb/IdeaProjects/student-api/Database_Project/sql/12_security.sql:104: ERROR:  permission denied for table students
+psql:C:/Users/niazb/IdeaProjects/student-api/Database_Project/sql/12_security.sql:105: ERROR:  permission denied for table employees
+psql:C:/Users/niazb/IdeaProjects/student-api/Database_Project/sql/12_security.sql:106: ERROR:  permission denied for table attendance
+RESET
+SET
+UPDATE 1
+DELETE 0
+psql:C:/Users/niazb/IdeaProjects/student-api/Database_Project/sql/12_security.sql:112: ERROR:  permission denied for table payments
+psql:C:/Users/niazb/IdeaProjects/student-api/Database_Project/sql/12_security.sql:113: ERROR:  permission denied for schema public
+LINE 1: CREATE TABLE manager_tmp (id INT);
+                     ^
+RESET
+SET
+CREATE TABLE
+ALTER TABLE
+DROP TABLE
+GRANT ROLE
+REVOKE ROLE
+RESET
+   grantee    | table_name |       privileges       
+--------------+------------+------------------------
+ ort_manager  | courses    | INSERT, SELECT, UPDATE
+ ort_manager  | payments   | INSERT, SELECT, UPDATE
+ ort_manager  | students   | INSERT, SELECT, UPDATE
+ ort_operator | courses    | SELECT
+ ort_operator | payments   | INSERT, SELECT
+ ort_operator | students   | INSERT, SELECT
+ ort_viewer   | courses    | SELECT
+(7 rows)
+

@@ -1,0 +1,281 @@
+SET
+DROP TABLE
+CREATE TABLE
+ setseed 
+---------
+ 
+(1 row)
+
+INSERT 0 200000
+ANALYZE
+ perf_rows 
+-----------
+    200000
+(1 row)
+
+                                       QUERY PLAN                                       
+----------------------------------------------------------------------------------------
+ Gather (actual time=5.243..73.699 rows=2.00 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   Buffers: shared hit=3103
+   ->  Parallel Seq Scan on perf_payments (actual time=1.598..11.493 rows=0.67 loops=3)
+         Filter: (student_id = 12345)
+         Rows Removed by Filter: 66666
+         Buffers: shared hit=3103
+ Planning:
+   Buffers: shared hit=32
+ Planning Time: 0.384 ms
+ Execution Time: 73.737 ms
+(12 rows)
+
+                                       QUERY PLAN                                        
+-----------------------------------------------------------------------------------------
+ Gather (actual time=32.789..82.883 rows=1.00 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   Buffers: shared hit=3103
+   ->  Parallel Seq Scan on perf_payments (actual time=10.789..17.227 rows=0.33 loops=3)
+         Filter: ((payer_phone)::text = '+996 700123456'::text)
+         Rows Removed by Filter: 66666
+         Buffers: shared hit=3103
+ Planning:
+   Buffers: shared hit=8
+ Planning Time: 0.120 ms
+ Execution Time: 82.914 ms
+(12 rows)
+
+                                                                                      QUERY PLAN                                                                                      
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate (actual time=65.826..74.299 rows=1.00 loops=1)
+   Buffers: shared hit=3103
+   ->  Gather (actual time=42.454..74.276 rows=3.00 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=3103
+         ->  Partial Aggregate (actual time=13.992..13.992 rows=1.00 loops=3)
+               Buffers: shared hit=3103
+               ->  Parallel Seq Scan on perf_payments (actual time=0.054..13.918 rows=103.33 loops=3)
+                     Filter: ((paid_at >= '2025-03-01 00:00:00'::timestamp without time zone) AND (paid_at < '2025-04-01 00:00:00'::timestamp without time zone) AND (branch_id = 3))
+                     Rows Removed by Filter: 66563
+                     Buffers: shared hit=3103
+ Planning:
+   Buffers: shared hit=21
+ Planning Time: 0.225 ms
+ Execution Time: 74.349 ms
+(16 rows)
+
+                                           QUERY PLAN                                           
+------------------------------------------------------------------------------------------------
+ Gather Merge (actual time=62.966..71.847 rows=385.00 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   Buffers: shared hit=3177
+   ->  Sort (actual time=22.886..22.901 rows=128.33 loops=3)
+         Sort Key: amount DESC
+         Sort Method: quicksort  Memory: 38kB
+         Buffers: shared hit=3177
+         Worker 0:  Sort Method: quicksort  Memory: 26kB
+         Worker 1:  Sort Method: quicksort  Memory: 25kB
+         ->  Parallel Seq Scan on perf_payments (actual time=0.053..22.618 rows=128.33 loops=3)
+               Filter: ((amount > '14000'::numeric) AND ((status)::text = 'pending'::text))
+               Rows Removed by Filter: 66538
+               Buffers: shared hit=3103
+ Planning:
+   Buffers: shared hit=21
+ Planning Time: 0.228 ms
+ Execution Time: 71.927 ms
+(18 rows)
+
+                                       QUERY PLAN                                        
+-----------------------------------------------------------------------------------------
+ Gather (actual time=1.595..129.732 rows=1.00 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   Buffers: shared hit=3103
+   ->  Parallel Seq Scan on perf_payments (actual time=39.118..77.947 rows=0.33 loops=3)
+         Filter: (lower((payer_email)::text) = 'payer777@mail.kg'::text)
+         Rows Removed by Filter: 66666
+         Buffers: shared hit=3103
+ Planning Time: 0.104 ms
+ Execution Time: 129.767 ms
+(10 rows)
+
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+                                       QUERY PLAN                                        
+-----------------------------------------------------------------------------------------
+ Bitmap Heap Scan on perf_payments (actual time=0.106..0.108 rows=2.00 loops=1)
+   Recheck Cond: (student_id = 12345)
+   Heap Blocks: exact=2
+   Buffers: shared hit=2 read=3
+   ->  Bitmap Index Scan on ix_perf_student (actual time=0.087..0.087 rows=2.00 loops=1)
+         Index Cond: (student_id = 12345)
+         Index Searches: 1
+         Buffers: shared read=3
+ Planning:
+   Buffers: shared hit=50 read=5
+ Planning Time: 2.323 ms
+ Execution Time: 0.139 ms
+(12 rows)
+
+                                            QUERY PLAN                                             
+---------------------------------------------------------------------------------------------------
+ Index Scan using ix_perf_phone_hash on perf_payments (actual time=0.028..0.029 rows=1.00 loops=1)
+   Index Cond: ((payer_phone)::text = '+996 700123456'::text)
+   Index Searches: 1
+   Buffers: shared hit=3
+ Planning Time: 0.135 ms
+ Execution Time: 0.057 ms
+(6 rows)
+
+                                                                                     QUERY PLAN                                                                                     
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate (actual time=0.726..0.726 rows=1.00 loops=1)
+   Buffers: shared hit=292 read=4
+   ->  Bitmap Heap Scan on perf_payments (actual time=0.257..0.620 rows=310.00 loops=1)
+         Recheck Cond: ((branch_id = 3) AND (paid_at >= '2025-03-01 00:00:00'::timestamp without time zone) AND (paid_at < '2025-04-01 00:00:00'::timestamp without time zone))
+         Heap Blocks: exact=292
+         Buffers: shared hit=292 read=4
+         ->  Bitmap Index Scan on ix_perf_branch_date (actual time=0.196..0.196 rows=310.00 loops=1)
+               Index Cond: ((branch_id = 3) AND (paid_at >= '2025-03-01 00:00:00'::timestamp without time zone) AND (paid_at < '2025-04-01 00:00:00'::timestamp without time zone))
+               Index Searches: 1
+               Buffers: shared read=4
+ Planning Time: 0.175 ms
+ Execution Time: 0.756 ms
+(12 rows)
+
+                                           QUERY PLAN                                            
+-------------------------------------------------------------------------------------------------
+ Sort (actual time=0.951..0.979 rows=385.00 loops=1)
+   Sort Key: amount DESC
+   Sort Method: quicksort  Memory: 40kB
+   Buffers: shared hit=360 read=3
+   ->  Bitmap Heap Scan on perf_payments (actual time=0.233..0.728 rows=385.00 loops=1)
+         Recheck Cond: ((amount > '14000'::numeric) AND ((status)::text = 'pending'::text))
+         Heap Blocks: exact=360
+         Buffers: shared hit=360 read=3
+         ->  Bitmap Index Scan on ix_perf_pending (actual time=0.163..0.163 rows=385.00 loops=1)
+               Index Cond: (amount > '14000'::numeric)
+               Index Searches: 1
+               Buffers: shared read=3
+ Planning:
+   Buffers: shared hit=2
+ Planning Time: 0.207 ms
+ Execution Time: 1.020 ms
+(16 rows)
+
+                                             QUERY PLAN                                             
+----------------------------------------------------------------------------------------------------
+ Index Scan using ix_perf_email_lower on perf_payments (actual time=0.105..0.106 rows=1.00 loops=1)
+   Index Cond: (lower((payer_email)::text) = 'payer777@mail.kg'::text)
+   Index Searches: 1
+   Buffers: shared hit=1 read=3
+ Planning:
+   Buffers: shared hit=3
+ Planning Time: 0.156 ms
+ Execution Time: 0.122 ms
+(8 rows)
+
+                                           QUERY PLAN                                           
+------------------------------------------------------------------------------------------------
+ Index Scan using ux_perf_receipt on perf_payments (actual time=0.117..0.118 rows=1.00 loops=1)
+   Index Cond: ((receipt_no)::text = 'R-0150000'::text)
+   Index Searches: 1
+   Buffers: shared hit=1 read=3
+ Planning Time: 0.117 ms
+ Execution Time: 0.133 ms
+(6 rows)
+
+                                               QUERY PLAN                                               
+--------------------------------------------------------------------------------------------------------
+ Finalize Aggregate (actual time=95.044..103.703 rows=1.00 loops=1)
+   Buffers: shared hit=3103
+   ->  Gather (actual time=69.671..103.684 rows=3.00 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=3103
+         ->  Partial Aggregate (actual time=23.066..23.066 rows=1.00 loops=3)
+               Buffers: shared hit=3103
+               ->  Parallel Seq Scan on perf_payments (actual time=0.008..21.418 rows=11084.33 loops=3)
+                     Filter: ((method)::text = 'cash'::text)
+                     Rows Removed by Filter: 55582
+                     Buffers: shared hit=3103
+ Planning Time: 0.118 ms
+ Execution Time: 103.743 ms
+(14 rows)
+
+                                       QUERY PLAN                                       
+----------------------------------------------------------------------------------------
+ Gather (actual time=5.378..85.128 rows=2.00 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   Buffers: shared hit=3103
+   ->  Parallel Seq Scan on perf_payments (actual time=1.625..12.877 rows=0.67 loops=3)
+         Filter: ((student_id + 0) = 12345)
+         Rows Removed by Filter: 66666
+         Buffers: shared hit=3103
+ Planning Time: 0.160 ms
+ Execution Time: 85.163 ms
+(10 rows)
+
+                                       QUERY PLAN                                        
+-----------------------------------------------------------------------------------------
+ Gather (actual time=0.713..81.324 rows=200.00 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   Buffers: shared hit=3103
+   ->  Parallel Seq Scan on perf_payments (actual time=0.272..23.239 rows=66.67 loops=3)
+         Filter: ((payer_email)::text ~~ '%777@Mail.KG'::text)
+         Rows Removed by Filter: 66600
+         Buffers: shared hit=3103
+ Planning Time: 0.197 ms
+ Execution Time: 81.397 ms
+(10 rows)
+
+                           QUERY PLAN                            
+-----------------------------------------------------------------
+ Nested Loop
+   ->  Index Scan using students_pkey on students s
+         Index Cond: (student_id = 10)
+   ->  Index Scan using uq_enroll_student_group on enrollments e
+         Index Cond: (student_id = 10)
+(5 rows)
+
+                             QUERY PLAN                             
+--------------------------------------------------------------------
+ Finalize GroupAggregate
+   Group Key: b.name
+   ->  Gather Merge
+         Workers Planned: 2
+         ->  Sort
+               Sort Key: b.name
+               ->  Partial HashAggregate
+                     Group Key: b.name
+                     ->  Hash Join
+                           Hash Cond: (p.branch_id = b.branch_id)
+                           ->  Parallel Seq Scan on perf_payments p
+                           ->  Hash
+                                 ->  Seq Scan on branches b
+(13 rows)
+
+SET
+                       QUERY PLAN                       
+--------------------------------------------------------
+ Index Scan using perf_payments_pkey on perf_payments q
+   Index Cond: (id < 1000)
+   Filter: ((receipt_no)::text IS NOT NULL)
+(3 rows)
+
+RESET

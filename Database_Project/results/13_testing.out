@@ -1,0 +1,48 @@
+SET
+DROP TABLE
+CREATE TABLE
+CREATE PROCEDURE
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+CALL
+CALL
+ №  |                     Операция                     |  Ожидаемый результат  |                                   Фактический результат                                    | Статус  
+----+--------------------------------------------------+-----------------------+--------------------------------------------------------------------------------------------+---------
+  1 | Корректная запись (INSERT cities)                | Успешно               | Успешно                                                                                    | PASS
+  2 | Повтор PRIMARY KEY                               | Ошибка                | Ошибка: duplicate key value violates unique constraint "cities_pkey"                       | PASS
+  3 | Нарушение FOREIGN KEY                            | Ошибка                | Ошибка: insert or update on table "branches" violates foreign key constraint "branches_cit | PASS
+  4 | Нарушение NOT NULL                               | Ошибка                | Ошибка: null value in column "name" of relation "subjects" violates not-null constraint    | PASS
+  5 | Нарушение CHECK (max_students=100)               | Ошибка                | Ошибка: new row for relation "study_groups" violates check constraint "ck_groups_max"      | PASS
+  6 | Нарушение UNIQUE (subjects.code)                 | Ошибка                | Ошибка: duplicate key value violates unique constraint "uq_subjects_code"                  | PASS
+  7 | Удаление связанной записи                        | Согласно ограничению  | RESTRICT: город не удалён; CASCADE: осиротевших аудиторий 0                                | PASS
+  8 | Отрицательная сумма оплаты                       | Ошибка                | Ошибка: new row for relation "payments" violates check constraint "ck_payments_amount"     | PASS
+  9 | Триггер (BEFORE INSERT / BEFORE DELETE)          | Корректное выполнение | final_price рассчитан триггером = 36000.00; удаление оплаты запрещено                      | PASS
+ 10 | Функции fn_student_balance / fn_check_enrollment | Корректный результат  | баланс=0.00; проверка: Группа закрыта для записи (статус finished)                         | PASS
+ 11 | Процедура sp_enroll_student                      | Корректное выполнение | создана запись 970, оплат +1                                                               | PASS
+ 12 | COMMIT                                           | Сохранение            | после фиксации найдено строк: 1                                                            | PASS
+ 13 | ROLLBACK                                         | Отмена                | оплат до=1778, после=1778                                                                  | PASS
+ 14 | SAVEPOINT                                        | Частичная отмена      | A сохранена=1, B отменена=true                                                             | PASS
+ 15 | Ограниченные права (viewer читает students)      | Отказ                 | Отказ: permission denied for table students                                                | PASS
+ 16 | Представление v_student_overview                 | Корректные данные     | view=44800.00, прямой расчёт=44800.00                                                      | PASS
+ 17 | Журнал аудита (UPDATE students)                  | Регистрация           | новых записей: 1                                                                           | PASS
+ 18 | Сложный JOIN (6 таблиц)                          | Корректный результат  | строк JOIN=1778, оплат=1778                                                                | PASS
+ 19 | Резервная копия (pg_dump)                        | Создание              | см. backup/backup_restore.log                                                              | внешний
+ 20 | Восстановление (pg_restore в ort_center_restore) | Восстановление данных | см. backup/backup_restore.log                                                              | внешний
+(20 rows)
+

@@ -1,0 +1,23 @@
+CREATE PROCEDURE
+CREATE PROCEDURE
+psql:C:/Users/niazb/IdeaProjects/student-api/Database_Project/sql/08_procedures.sql:124: NOTICE:  Обновлено строк итогов: 324
+CALL
+ branch_id |   month    |  revenue  | payments_count | new_enrollments |         updated_at         
+-----------+------------+-----------+----------------+-----------------+----------------------------
+         9 | 2026-10-01 | 230100.00 |             11 |              10 | 2026-12-09 11:24:55.012656
+         4 | 2026-10-01 | 224400.01 |              9 |               6 | 2026-12-09 11:24:55.012656
+         5 | 2026-10-01 | 156270.00 |             23 |              11 | 2026-12-09 11:24:55.012656
+         2 | 2026-10-01 | 144035.00 |             18 |               9 | 2026-12-09 11:24:55.012656
+        10 | 2026-10-01 | 120317.50 |             18 |              11 | 2026-12-09 11:24:55.012656
+(5 rows)
+
+psql:C:/Users/niazb/IdeaProjects/student-api/Database_Project/sql/08_procedures.sql:126: NOTICE:  Обновлено строк итогов: 12
+CALL
+psql:C:/Users/niazb/IdeaProjects/student-api/Database_Project/sql/08_procedures.sql:141: NOTICE:  Ученик 37 записан в группу 92, запись 966, к оплате 36000.00
+psql:C:/Users/niazb/IdeaProjects/student-api/Database_Project/sql/08_procedures.sql:141: NOTICE:  Создана запись 966
+DO
+ enrollment_id | student_id | group_id | final_price | amount  | method 
+---------------+------------+----------+-------------+---------+--------
+           966 |         37 |       92 |    36000.00 | 2000.00 | mbank
+(1 row)
+

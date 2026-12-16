@@ -1,0 +1,21 @@
+=== READ COMMITTED ===
+T1: читает цену курса 1 = 18000.00
+T2: UPDATE price = price + 500; COMMIT
+T1: повторное чтение = 18500.00 -> неповторяющееся чтение (видит чужой COMMIT)
+T1: UPDATE той же строки -> COMMIT успешен (lost update не возникает: T1 применяет +1 к новой версии)
+
+=== REPEATABLE READ ===
+T1: читает цену курса 1 = 18501.00
+T2: UPDATE price = price + 500; COMMIT
+T1: повторное чтение = 18501.00 -> снимок не изменился
+T1: UPDATE той же строки -> ОШИБКА: ERROR:  could not serialize access due to concurrent update
+
+=== SERIALIZABLE ===
+T1: читает цену курса 1 = 19001.00
+T2: UPDATE price = price + 500; COMMIT
+T1: повторное чтение = 19001.00 -> снимок не изменился
+T1: UPDATE той же строки -> ОШИБКА: ERROR:  could not serialize access due to concurrent update
+
+=== Write skew: две транзакции одновременно проверяют число активных учеников и снимают по одному ===
+REPEATABLE READ: T1 и T2 видят 12/12 активных, каждый снимает по одному; оба COMMIT прошли -> аномалия write skew допущена
+SERIALIZABLE: T1 и T2 видят 12/12 активных, каждый снимает по одному; T2: ERROR:  could not serialize access due to read/write dependencies among transactions -> аномалия предотвращена
