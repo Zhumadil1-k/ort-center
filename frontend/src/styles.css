@@ -268,3 +268,60 @@ pre.json { white-space: pre-wrap; word-break: break-all; font-size: 11px; margin
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chips button { font: inherit; border: 1px solid var(--axis); background: var(--surface); color: var(--ink-2); padding: 6px 12px; border-radius: 99px; cursor: pointer; }
 .chips button.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+
+/* ===== Телефон: меню сверху, всё в одну колонку ===== */
+@media (max-width: 760px) {
+  h1 { font-size: 20px; }
+  .layout { grid-template-columns: 1fr; }
+  .sidebar {
+    position: sticky; top: 0; z-index: 30; height: auto; padding: 8px 8px;
+    flex-direction: row; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none;
+  }
+  .sidebar::-webkit-scrollbar { display: none; }
+  .brand { padding: 0 6px 0 2px; flex: none; gap: 8px; }
+  .brand-logo { width: 30px; height: 30px; font-size: 15px; border-radius: 8px; }
+  .brand-sub, .brand-title { display: none; }
+  .nav-link { flex: none; padding: 7px 10px; white-space: nowrap; font-size: 13px; gap: 6px; }
+  .nav-link.active { box-shadow: inset 0 -3px 0 #338ced; }
+  .sidebar-foot { margin: 0; padding: 0 4px; flex: none; display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 0; opacity: 1; }
+  .sidebar-foot > * { font-size: 12px; }
+  .sidebar-foot br { display: none; }
+  .theme-btn { width: auto; margin: 0; padding: 6px 10px; }
+  .admin-back { margin: 0; }
+  .main { padding: 14px 12px 32px; }
+  .page-head { margin-bottom: 12px; }
+  .grid { gap: 10px; }
+  .g-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card { padding: 14px; }
+  .stat-value { font-size: 20px; overflow-wrap: anywhere; }
+  .table-wrap { margin: 0 -14px; }
+  th:first-child, td:first-child { padding-left: 14px; }
+  th:last-child, td:last-child { padding-right: 14px; }
+  th, td { padding-top: 8px; padding-bottom: 8px; }
+  .toolbar > input, .toolbar > select, .toolbar > .search { flex: 1 1 140px; width: auto; }
+  .toolbar > .search, .toolbar > input:first-child { flex-basis: 100%; }
+  .form { grid-template-columns: 1fr; }
+  .kv { grid-template-columns: 110px 1fr; }
+  .modal { padding: 16px; }
+  .overlay { padding: 3vh 8px; }
+  .pager { flex-wrap: wrap; }
+  .toasts { left: 12px; right: 12px; bottom: 12px; }
+  .toast { max-width: none; }
+
+  /* сайт для абитуриентов */
+  .client-head-in { padding: 8px 12px; gap: 8px; }
+  .client-brand .brand-sub { display: none; }
+  .client-brand .brand-title { display: block; }
+  .client-nav { flex: 1; }
+  .client-nav a { padding: 6px 8px; font-size: 13px; }
+  .client-user { flex-wrap: wrap; gap: 6px; width: 100%; justify-content: flex-end; }
+  .client-main { padding: 14px 12px 30px; }
+  .hero { padding: 18px; gap: 14px; }
+  .hero h1 { font-size: 22px; }
+  .course-grid { grid-template-columns: minmax(0, 1fr); }
+  .group-row { flex-direction: column; }
+  .group-act { flex-direction: row; align-items: center; justify-content: space-between; min-width: 0; }
+  .enr { flex-direction: column; gap: 10px; }
+  .enr-act { flex-direction: row; }
+  .chips button { padding: 5px 10px; font-size: 13px; }
+}
