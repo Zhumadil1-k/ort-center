@@ -43,13 +43,13 @@ CREATE TRIGGER
 INSERT 0 1
  enrollment_id | discount_pct | final_price |         updated_at         
 ---------------+--------------+-------------+----------------------------
-           967 |           20 |    32000.00 | 2026-12-09 11:24:55.345604
+           967 |           20 |    32000.00 | 2026-12-16 17:59:16.089917
 (1 row)
 
 UPDATE 1
  audit_id | table_name  | operation | record_id | changed_by |         changed_at         
 ----------+-------------+-----------+-----------+------------+----------------------------
-        2 | enrollments | UPDATE    | 967       | postgres   | 2026-12-09 11:24:55.345604
-        1 | enrollments | INSERT    | 967       | postgres   | 2026-12-09 11:24:55.313714
+        2 | enrollments | UPDATE    | 967       | postgres   | 2026-12-16 17:59:16.089917
+        1 | enrollments | INSERT    | 967       | postgres   | 2026-12-16 17:59:16.072454
 (2 rows)
 

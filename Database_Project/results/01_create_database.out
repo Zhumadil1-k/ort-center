@@ -1,3 +1,4 @@
+psql:C:/Users/niazb/IdeaProjects/student-api/Database_Project/sql/01_create_database.sql:8: NOTICE:  database "ort_center" does not exist, skipping
 DROP DATABASE
 CREATE DATABASE
 COMMENT

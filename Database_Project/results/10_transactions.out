@@ -18,7 +18,7 @@ COMMIT
 BEGIN
 INSERT 0 1
 psql:C:/Users/niazb/IdeaProjects/student-api/Database_Project/sql/10_transactions.sql:47: ERROR:  new row for relation "payments" violates check constraint "ck_payments_amount"
-DETAIL:  Failing row contains (1780, 1, -500.00, 2026-12-09 11:24:55.600708, cash, paid, null, null).
+DETAIL:  Failing row contains (1780, 1, -500.00, 2026-12-16 17:59:16.221283, cash, paid, null, null).
 ROLLBACK
  payments_after 
 ----------------
@@ -29,7 +29,7 @@ BEGIN
 INSERT 0 1
 SAVEPOINT
 psql:C:/Users/niazb/IdeaProjects/student-api/Database_Project/sql/10_transactions.sql:61: ERROR:  new row for relation "students" violates check constraint "ck_students_target"
-DETAIL:  Failing row contains (702, 2, Савепойнтов Тест, 2009-05-05, F, +996 000 000 333, null, СШ №5, 11, 300, 2026-12-09 11:24:55.604098).
+DETAIL:  Failing row contains (702, 2, Савепойнтов Тест, 2009-05-05, F, +996 000 000 333, null, СШ №5, 11, 300, 2026-12-16 17:59:16.225982).
 ROLLBACK
 UPDATE 1
 COMMIT
