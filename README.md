@@ -4,7 +4,7 @@
 База данных PostgreSQL + бэкенд на Spring Boot + веб-интерфейс из двух частей:
 админ-панель для сотрудников и, как дополнение, **сайт для абитуриентов** (каталог курсов, запись, оплата, личный кабинет).
 
-Краткий отчёт (10 стр.): [`Database_Project/documentation/Report_compact.pdf`](Database_Project/documentation/Report_compact.pdf).
+Краткий отчёт (8 стр.): [`Database_Project/documentation/Report_compact.pdf`](Database_Project/documentation/Report_compact.pdf).
 
 Все материалы лабораторной (SQL-скрипты 01–13, полный отчёт, ER-диаграмма, словарь данных, бэкап, презентация)
 находятся в папке [`Database_Project/`](Database_Project/).

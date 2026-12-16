@@ -253,8 +253,7 @@ def link(paragraph, url, text=None):
     paragraph._p.append(h)
 
 
-# номера страниц внизу по центру (кроме титула)
-sec.different_first_page_header_footer = True
+# номера страниц внизу по центру
 fp = sec.footer.paragraphs[0]
 fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
 fp.paragraph_format.first_line_indent = Cm(0)
@@ -271,34 +270,8 @@ n_check = one("SELECT COUNT(*) FROM pg_constraint c JOIN pg_namespace n ON n.oid
 n_uniq = one("SELECT COUNT(*) FROM pg_constraint c JOIN pg_namespace n ON n.oid=c.connamespace WHERE n.nspname='public' AND contype='u'")
 n_trg = one("SELECT COUNT(*) FROM pg_trigger WHERE NOT tgisinternal")
 
-# ============================================================ титульный лист
-for _ in range(3):
-    para("", after=0)
-para("МИНИСТЕРСТВО НАУКИ, ВЫСШЕГО ОБРАЗОВАНИЯ И ИННОВАЦИЙ КЫРГЫЗСКОЙ РЕСПУБЛИКИ", align="c", size=12)
-para("________________________________________________", align="c")
-para("(наименование университета)", align="c", italic=True, size=10)
-for _ in range(5):
-    para("", after=0)
-para("ОТЧЁТ ПО ПРОЕКТУ", align="c", bold=True, size=20, after=6)
-para("по дисциплине «Database Systems»", align="c", size=14)
-para("Проектирование и реализация базы данных и веб-приложения", align="c", size=14, after=10)
-para("Вариант 30. «ОРТ-Центр» — сеть образовательных центров подготовки к ОРТ", align="c", bold=True, size=15)
-for _ in range(6):
-    para("", after=0)
-for label in ("Выполнил(а): студент(ка) группы ________   ______________________",
-              "Проверил(а): ______________________________________________"):
-    para(label, align="l", indent=False, size=13, after=8)
-for _ in range(6):
-    para("", after=0)
-para("Бишкек – 2026", align="c", size=13)
-
-# ============================================================ содержание
-p = para("СОДЕРЖАНИЕ", bold=True, align="c", size=14)
-p.paragraph_format.page_break_before = True
-field(doc.add_paragraph(), 'TOC \\o "1-2" \\h \\z \\u')
-
 # ============================================================ 1. Введение
-h1("1. Задание и предметная область", new_page=True)
+h1("1. Задание и предметная область")
 para("Цель проекта — спроектировать и реализовать полноценную реляционную базу данных PostgreSQL для сети "
      "центров подготовки к Общереспубликанскому тестированию (ОРТ) и показать её работу в веб-приложении. "
      "Сеть включает 11 филиалов в нескольких городах Кыргызстана. В центрах ведутся курсы по предметам ОРТ, "
