@@ -38,6 +38,6 @@ export default function ClientShell() {
         <Route path="/cabinet" element={<Cabinet />} />
       </Routes>
     </main>
-    <footer className="client-foot">ОРТ-Центр · Spring Boot · PostgreSQL · React — финальный проект ООП и проект по базам данных (вариант 30)</footer>
+    <footer className="client-foot">ОРТ-Центр · PostgreSQL · Spring Boot · React — проект по базам данных, вариант 30</footer>
   </div>
 }

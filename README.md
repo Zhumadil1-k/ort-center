@@ -1,8 +1,11 @@
 # ОРТ-Центр — сеть образовательных центров подготовки к ОРТ
 
-**Final Project (ООП, Spring Boot) + проект по базам данных (вариант 30, «Сеть образовательных центров»)** — одно приложение.
+**Проект по базам данных, вариант 30 «Сеть образовательных центров»** (подготовка к ОРТ).
+База данных PostgreSQL + бэкенд на Spring Boot + веб-интерфейс из двух частей:
+админ-панель для сотрудников и, как дополнение, **сайт для абитуриентов** (каталог курсов, запись, оплата, личный кабинет).
 
-GitHub: `https://github.com/<ваш-логин>/ort-center` ← заменить ссылкой на репозиторий
+Все материалы лабораторной (SQL-скрипты 01–13, отчёт, ER-диаграмма, словарь данных, бэкап, презентация)
+находятся в папке [`Database_Project/`](Database_Project/).
 
 ## Предметная область
 
@@ -43,8 +46,8 @@ mvn spring-boot:run
 (также `DB_URL`, `DB_USER`) или в `application.properties`.
 
 Открыть:
-* **http://localhost:8080** — сайт для абитуриентов (Customer flow);
-* **http://localhost:8080/#/admin** — админ-панель (Management flow).
+* **http://localhost:8080** — сайт для абитуриентов;
+* **http://localhost:8080/#/admin** — админ-панель.
 
 > Профиль `init` пересоздаёт все таблицы. Запускайте его только для первоначальной настройки или сброса демо-данных.
 
@@ -60,7 +63,7 @@ mvn spring-boot:run
 **Фронтенд при разработке:** `cd frontend`, `npm install`, затем `npm run dev` (порт 5173, API проксируется на 8080).
 Сборка: `npm run build`.
 
-## Демо-сценарии для защиты
+## Сценарии демонстрации
 
 **Клиент:**
 1. Открыть сайт и зарегистрироваться (или войти телефоном существующего абитуриента).
@@ -75,7 +78,7 @@ mvn spring-boot:run
 3. «Абитуриенты» → добавить, изменить или удалить. Ученика с оплатами удалить нельзя (триггер БД).
 4. «Группы» → отменить группу: триггер снимет учеников и отменит ожидающие оплаты. Затем «Журнал аудита».
 
-## Архитектура и ООП
+## Архитектура бэкенда
 
 ```
 Browser (React)  ──HTTP/JSON──▶  controller  ──▶  service  ──▶  repository (interface)
@@ -118,7 +121,7 @@ Browser (React)  ──HTTP/JSON──▶  controller  ──▶  service  ─�
 
 ## Список эндпоинтов
 
-### Клиент (Customer flow) — `/api/client`
+### Сайт для абитуриентов — `/api/client`
 | Метод | URL | Описание |
 |---|---|---|
 | GET | `/api/client/catalog?studentId=` | каталог курсов с открытыми группами и персональной скидкой |
@@ -130,7 +133,7 @@ Browser (React)  ──HTTP/JSON──▶  controller  ──▶  service  ─�
 | POST | `/api/client/students/{id}/enrollments/{eid}/cancel` | отменить запись |
 | POST | `/api/client/students/{id}/enrollments/{eid}/payments` | онлайн-оплата `{amount, method}` (201, статус pending) |
 
-### Админ-панель (Management flow)
+### Админ-панель
 | Метод | URL | Описание |
 |---|---|---|
 | GET | `/api/students?q=&grade=&city=&sort=&page=&size=` | поиск абитуриентов с пагинацией |
@@ -172,8 +175,8 @@ student-api/
 │   ├── data.sql                        демо-данные (~31 000 строк)
 │   └── static/                         собранный фронтенд
 ├── src/test/java/…/DomainRulesTest.java  unit-тесты доменной модели
-├── frontend/                           React: src/client — сайт клиента, src/pages — админ-панель
-└── Database_Project/                   проект по базам данных (структура из задания)
+├── frontend/                           React: src/client — сайт абитуриентов, src/pages — админ-панель
+└── Database_Project/                   материалы лабораторной (структура из задания)
     ├── documentation/                  Report.docx, ER_Diagram.png, Data_Dictionary.xlsx
     ├── sql/                            01_create_database.sql … 13_testing.sql
     ├── backup/, results/, screenshots/, presentation/
