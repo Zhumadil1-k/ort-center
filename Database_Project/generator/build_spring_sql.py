@@ -4,8 +4,8 @@
 
 schema.sql = таблицы (02) + представления (06) + функции (07) + процедуры (08)
              + триггеры (09) + индексы рабочих таблиц (11), без демонстрационных запросов.
-data.sql   = данные (03). Триггеры на время загрузки отключаются
-             (session_replication_role = replica), т.к. исторические данные
+data.sql   = данные (03). Пользовательские триггеры на время загрузки отключаются
+             (ALTER TABLE ... DISABLE TRIGGER USER), т.к. исторические данные
              содержат завершённые группы, в которые триггер записи не пускает.
 
 Запуск:  python Database_Project/generator/build_spring_sql.py
@@ -55,10 +55,15 @@ parts = [
 schema = "\n".join(parts)
 (OUT / "schema.sql").write_text(schema, encoding="utf-8", newline="\n")
 
+TRIGGER_TABLES = ["students", "enrollments", "payments", "test_results", "study_groups"]
+disable = "\n".join(f"ALTER TABLE {t} DISABLE TRIGGER USER;" for t in TRIGGER_TABLES)
+enable = "\n".join(f"ALTER TABLE {t} ENABLE TRIGGER USER;" for t in TRIGGER_TABLES)
 data = read("03_insert_data.sql")
-data = data.replace("BEGIN;", "BEGIN;\n-- триггеры (аудит, проверки записи) на время загрузки отключены\n"
-                    "SET session_replication_role = replica;", 1)
-data = data.rstrip() + "\nSET session_replication_role = origin;\n"
+# ALTER TABLE ... DISABLE TRIGGER USER может выполнить владелец таблиц,
+# суперпользователь не нужен (важно для облачных PostgreSQL, например Render)
+data = data.replace("BEGIN;", "BEGIN;\n-- пользовательские триггеры (аудит, проверки записи) на время загрузки отключены\n"
+                    + disable, 1)
+data = data.replace("COMMIT;", enable + "\nCOMMIT;", 1)
 (OUT / "data.sql").write_text(data, encoding="utf-8", newline="\n")
 
 print("schema.sql:", len(schema.splitlines()), "lines")

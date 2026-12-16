@@ -4,8 +4,12 @@
 -- =====================================================================
 SET client_min_messages = warning;
 BEGIN;
--- триггеры (аудит, проверки записи) на время загрузки отключены
-SET session_replication_role = replica;
+-- пользовательские триггеры (аудит, проверки записи) на время загрузки отключены
+ALTER TABLE students DISABLE TRIGGER USER;
+ALTER TABLE enrollments DISABLE TRIGGER USER;
+ALTER TABLE payments DISABLE TRIGGER USER;
+ALTER TABLE test_results DISABLE TRIGGER USER;
+ALTER TABLE study_groups DISABLE TRIGGER USER;
 
 -- cities: 9 rows
 INSERT INTO cities (city_id, name, region) OVERRIDING SYSTEM VALUE VALUES
@@ -31022,6 +31026,10 @@ DO $$ BEGIN
   PERFORM setval(pg_get_serial_sequence('mock_tests','test_id'), (SELECT MAX(test_id) FROM mock_tests));
   PERFORM setval(pg_get_serial_sequence('test_results','result_id'), (SELECT MAX(result_id) FROM test_results));
 END $$;
+ALTER TABLE students ENABLE TRIGGER USER;
+ALTER TABLE enrollments ENABLE TRIGGER USER;
+ALTER TABLE payments ENABLE TRIGGER USER;
+ALTER TABLE test_results ENABLE TRIGGER USER;
+ALTER TABLE study_groups ENABLE TRIGGER USER;
 COMMIT;
 ANALYZE;
-SET session_replication_role = origin;

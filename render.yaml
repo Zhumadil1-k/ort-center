@@ -1,0 +1,32 @@
+# Render Blueprint: веб-сервис (Docker, Spring Boot) + PostgreSQL.
+# Render → New → Blueprint → выбрать этот репозиторий.
+# При первом запуске DatabaseInitializer сам создаст таблицы и загрузит демо-данные.
+databases:
+  - name: ort-center-db
+    plan: free
+    region: frankfurt
+    databaseName: ort_center
+    user: ort_center
+
+services:
+  - type: web
+    name: ort-center
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/lookups
+    envVars:
+      - key: DB_HOST
+        fromDatabase: { name: ort-center-db, property: host }
+      - key: DB_PORT
+        fromDatabase: { name: ort-center-db, property: port }
+      - key: DB_NAME
+        fromDatabase: { name: ort-center-db, property: database }
+      - key: DB_USER
+        fromDatabase: { name: ort-center-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: ort-center-db, property: password }
+      - key: DB_POOL
+        value: "5"
+      - key: JAVA_TOOL_OPTIONS
+        value: "-XX:MaxRAMPercentage=75 -XX:+UseSerialGC -Xss512k"
